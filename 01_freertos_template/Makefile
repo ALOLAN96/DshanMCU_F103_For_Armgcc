@@ -81,6 +81,9 @@ Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c \
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c \
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM3/port.c
 
+# Board files used by the default LED demo (keep after CubeMX regeneration).
+C_SOURCES += DshanMCU-F103/driver_led.c DshanMCU-F103/driver_timer.c
+
 # ASM sources
 ASM_SOURCES =  \
 startup_stm32f103xb.s
@@ -146,6 +149,8 @@ C_INCLUDES =  \
 -IDrivers/CMSIS/Device/ST/STM32F1xx/Include \
 -IDrivers/CMSIS/Include
 
+
+C_INCLUDES += -IDshanMCU-F103
 
 # compile gcc flags
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections

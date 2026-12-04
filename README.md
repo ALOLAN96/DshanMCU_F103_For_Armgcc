@@ -32,6 +32,16 @@
 
 一个使用CubeMX初始化STM32F103C8T6相关外设的模板工程，里面添加包含了相关外设驱动的代码
 
+它是独立的学习工程，不依赖后续实验目录。EIDE 的构建入口是本目录的 `freertos_template.code-workspace`；打开后运行 **build**，无需连接或烧录开发板。也可以用 GNU Make 和 ARM GCC 在仓库根目录构建：
+
+```sh
+make -C 01_freertos_template
+```
+
+Makefile 默认从 PATH 查找 `arm-none-eabi-gcc`，构建产物在 `01_freertos_template/build/`。命令行模板只编入默认 LED 示例所需的板级源码，其他板级驱动仍保留在 `DshanMCU-F103/`。如用 CubeMX 重新生成，检查 `Makefile` 是否仍包含 `driver_led.c`、`driver_timer.c` 和板级头文件路径，再重新构建。
+
+默认任务调用原有的 LED 闪烁示例：GPIO 初始化由 CubeMX 生成代码完成，LED 示例使用板级定时器延时。构建通过只说明能生成固件；PC13 的实际闪烁需上板确认。
+
 ### 02_freertos_create_the_first_multitask
 
 使用CubeMX通过CMSIS接口开启多任务
